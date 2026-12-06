@@ -1,0 +1,62 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>نظام يوسف</title>
+<style>
+:root{--n:#080E1D;--o:#F36B0B;--g:#F3F5F8;--b:#16A9E0}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,Tahoma,sans-serif;background:var(--g);color:var(--n)}
+header{background:var(--n);color:#fff;padding:12px 16px;display:flex;justify-content:space-between;align-items:center}
+nav{display:flex;gap:6px;padding:8px;overflow-x:auto;background:#fff;position:sticky;top:0}
+nav button{border:0;padding:8px 14px;border-radius:20px;background:var(--g);font:inherit}
+nav button.on{background:var(--o);color:#fff}
+main{padding:12px;max-width:640px;margin:auto}.card{background:#fff;border-radius:14px;padding:14px;margin-bottom:12px}
+input,select,button.act{font:inherit;padding:10px;border-radius:10px;border:1px solid #ccd;width:100%;margin:4px 0}
+button.act{background:var(--o);color:#fff;border:0}.bar{height:10px;background:var(--g);border-radius:6px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--b)}.row{display:flex;justify-content:space-between;gap:8px;align-items:center;padding:6px 0;border-bottom:1px solid var(--g)}
+.big{font-size:32px;font-weight:700}small{color:#667}.hide{display:none}
+</style></head><body>
+<header><b>نظام يوسف</b><button id="out" class="hide" style="background:none;color:#fff;border:0">خروج</button></header>
+<div id="login" class="card" style="margin:12px"><h3>دخول</h3><input id="em" type="email" placeholder="الإيميل"><input id="pw" type="password" placeholder="كلمة السر"><button class="act" id="go">دخول</button><small id="err"></small></div>
+<div id="app" class="hide"><nav id="nav"></nav><main id="main"></main></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+const URL_="https://ayppkifglnxzrnvmyiqm.supabase.co",KEY="sb_publishable_Un0t4Xfxf1pARV4zzL9-LQ_UX_HH10u";
+const POINTS={"قراءة 10 دقايق":10,"موبايل مقفول 20 دقيقة":10,"مذاكرة ساعة":15,"مهمة SUDANEX":15,"مهمة صغيرة":5},GOAL=40;
+const STAGES=["مهتم","تفاوض","شغّال","خلّص"];
+const sb=supabase.createClient(URL_,KEY);let rows=[],tab="today";
+const $=s=>document.querySelector(s),today=()=>new Date().toISOString().slice(0,10);
+const days=n=>[...Array(n)].map((_,i)=>{const d=new Date();d.setDate(d.getDate()-i);return d.toISOString().slice(0,10)});
+async function load(){const{data,error}=await sb.from("entries").select("*").order("created_at",{ascending:false}).limit(2000);if(error)alert(error.message);rows=data||[];render()}
+async function add(kind,title,data={}){await sb.from("entries").insert({kind,title,data,day:today()});load()}
+async function upd(id,data){await sb.from("entries").update({data}).eq("id",id);load()}
+async function del(id){await sb.from("entries").delete().eq("id",id);load()}
+const K=k=>rows.filter(r=>r.kind===k);
+const pts=d=>K("habit").filter(r=>r.day===d).reduce((s,r)=>s+(POINTS[r.title]||0),0);
+function streak(){let n=0;for(const d of days(365)){if(pts(d)>=GOAL)n++;else if(d!==today())break;}return n}
+function level(){const t=K("habit").reduce((s,r)=>s+(POINTS[r.title]||0),0);return{t,l:Math.floor(t/100)+1}}
+const LV=["مبتدئ","ماشي","ثابت","محترف","قائد"];
+function bar(p){return `<div class="bar"><i style="width:${Math.min(100,p)}%"></i></div>`}
+function tabs(){const T={today:"اليوم",me:"أدائي",work:"شغلي"};$("#nav").innerHTML=Object.entries(T).map(([k,v])=>`<button class="${k===tab?"on":""}" onclick="tab='${k}';render()">${v}</button>`).join("")}
+function render(){tabs();$("#main").innerHTML=({today:vToday,me:vMe,work:vWork})[tab]()}
+function vToday(){const p=pts(today());return `<div class="card"><small>نقاط اليوم</small><div class="big">${p} / ${GOAL}</div>${bar(p/GOAL*100)}</div>
+<div class="card"><b>سجل إنجاز</b><select id="hb">${Object.keys(POINTS).map(k=>`<option>${k}</option>`).join("")}</select><button class="act" onclick="add('habit',hb.value)">أضف</button></div>
+<div class="card"><b>مهام</b><input id="tt" placeholder="مهمة جديدة"><select id="ts"><option value="SUDANEX">SUDANEX</option><option value="دراسة">دراسة</option><option value="شخصي">شخصي</option></select><button class="act" onclick="tt.value&&add('task',tt.value,{area:ts.value,done:false});">أضف</button>
+${K("task").map(t=>`<div class="row"><span style="${t.data.done?"text-decoration:line-through;color:#889":""}">${t.title} <small>${t.data.area}</small></span><span><button onclick="upd('${t.id}',{...${JSON.stringify(t.data)},done:${!t.data.done}})">${t.data.done?"↩":"✓"}</button><button onclick="del('${t.id}')">✕</button></span></div>`).join("")}</div>`}
+function vMe(){const d7=days(7),sc=d7.map(d=>Math.min(100,pts(d)/GOAL*100)),avg=Math.round(sc.reduce((a,b)=>a+b,0)/7),{t,l}=level();
+const tk=K("task").filter(x=>x.data.area!=="SUDANEX");
+return `<div class="card"><small>المستوى</small><div class="big">${l} · ${LV[Math.min(4,l-1)]}</div><small>${t} نقطة، ${100-t%100} للمستوى الجاي</small>${bar(t%100)}</div>
+<div class="card"><small>سلسلة الأيام (هدف ${GOAL})</small><div class="big">${streak()}</div></div>
+<div class="card"><b>آخر 7 أيام</b> <small>متوسط ${avg}%</small>${d7.map((d,i)=>`<div class="row"><small>${d}</small><div style="flex:1">${bar(sc[i])}</div><small>${pts(d)}</small></div>`).join("")}</div>
+<div class="card"><small>مهام شخصية ودراسة</small><div class="big">${tk.filter(x=>x.data.done).length} / ${tk.length}</div></div>`}
+function vWork(){const cl=K("client"),tk=K("task").filter(x=>x.data.area==="SUDANEX"),ct=K("content"),inc=K("income"),m=today().slice(0,7);
+const act=cl.filter(c=>["شغّال","خلّص"].includes(c.data.stage)).length;
+return `<div class="card"><b>عملاء SUDANEX</b> <small>تحويل ${cl.length?Math.round(act/cl.length*100):0}%</small>
+${STAGES.map(s=>{const n=cl.filter(c=>c.data.stage===s).length;return `<div class="row"><span>${s}</span><div style="flex:1">${bar(cl.length?n/cl.length*100:0)}</div><b>${n}</b></div>`}).join("")}
+<input id="cn" placeholder="اسم العميل"><select id="cs">${STAGES.map(s=>`<option>${s}</option>`).join("")}</select><button class="act" onclick="cn.value&&add('client',cn.value,{stage:cs.value})">أضف عميل</button>
+${cl.map(c=>`<div class="row"><span>${c.title} <small>${c.data.stage}</small></span><span><button onclick="upd('${c.id}',{stage:'${STAGES[Math.min(3,STAGES.indexOf(c.data.stage)+1)]}'})">←مرحلة</button><button onclick="del('${c.id}')">✕</button></span></div>`).join("")}</div>
+<div class="card"><small>مهام SUDANEX</small><div class="big">${tk.filter(x=>x.data.done).length} / ${tk.length}</div></div>
+<div class="card"><b>المحتوى</b> <small>آخر 7 أيام: ${ct.filter(c=>days(7).includes(c.day)).length} · المجموع ${ct.length}</small><input id="pt" placeholder="عنوان البوست"><select id="pc"><option>Facebook</option><option>Instagram</option></select><button class="act" onclick="pt.value&&add('content',pt.value,{channel:pc.value})">سجل بوست</button></div>
+<div class="card"><b>الدخل</b> <small>الشهر ده: ${inc.filter(i=>i.day.startsWith(m)).reduce((s,i)=>s+Number(i.data.amount||0),0)}</small><input id="ia" type="number" placeholder="المبلغ (جنيه)"><input id="inn" placeholder="من منو"><button class="act" onclick="ia.value&&add('income',inn.value,{amount:+ia.value})">سجل دخل</button></div>`}
+async function boot(){const{data:{session}}=await sb.auth.getSession();$("#login").classList.toggle("hide",!!session);$("#app").classList.toggle("hide",!session);$("#out").classList.toggle("hide",!session);if(session)load()}
+$("#go").onclick=async()=>{const{error}=await sb.auth.signInWithPassword({email:$("#em").value,password:$("#pw").value});if(error)$("#err").textContent=error.message;else boot()};
+$("#out").onclick=async()=>{await sb.auth.signOut();boot()};boot();
+</script></body></html>
