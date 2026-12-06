@@ -1,0 +1,1 @@
+{"name": "SUDANEX OS", "short_name": "SUDANEX", "start_url": "os.html", "scope": "./", "display": "standalone", "background_color": "#02123A", "theme_color": "#02123A", "lang": "ar", "dir": "rtl", "icons": [{"src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any"}]}
