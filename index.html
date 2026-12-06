@@ -115,7 +115,7 @@ return `<h2>أدائي الشخصي</h2><div class="card row" style="gap:16px">$
 function vWork(){const cl=K("client"),ct=K("content"),inc=K("income"),tk=K("task").filter(t=>t.data.area==="SUDANEX"),td=tk.filter(t=>t.data.done).length;
 const m0=ld().slice(0,7),m1=ld(new Date(new Date().getFullYear(),new Date().getMonth()-1,15)).slice(0,7),sum=m=>inc.filter(i=>i.day.startsWith(m)).reduce((s,i)=>s+Number(i.data.amount||0),0);
 const act=cl.filter(c=>["شغّال","خلّص"].includes(c.data.stage)).length,mx=Math.max(...STAGES.map(s=>cl.filter(c=>c.data.stage===s).length),1);
-const wk=[3,2,1,0].map(i=>{const d=days(28).slice(i*7,i*7+7);return{l:i?"-"+i+"أ":"هذا",v:[ct.filter(c=>d.includes(c.day)).length]}}),mw=Math.max(...wk.map(w=>w.v[0]),1);
+const wk=[3,2,1,0].map(i=>{const d=days(28).slice(i*7,i*7+7);return{l:i?"-"+i:"هذا",v:[ct.filter(c=>d.includes(c.day)).length]}}),mw=Math.max(...wk.map(w=>w.v[0]),1);
 const ch=["Facebook","Instagram"].map(c=>[c,ct.filter(x=>x.data.channel===c).length]);
 return `<h2>SUDANEX</h2><div class="grid2"><div class="stat"><div class="mu">عملاء</div><div class="n or">${cl.length}</div><div class="mu">تحويل ${pct(act,cl.length)}%</div></div><div class="stat"><div class="mu">دخل الشهر</div><div class="n bl"><span class="ltr">${sum(m0)}</span></div><div class="mu">الشهر اللي فات <span class="ltr">${sum(m1)}</span></div></div></div>
 <div class="card" style="margin-top:12px"><h3>مراحل العملاء</h3>${STAGES.map(s=>{const n=cl.filter(c=>c.data.stage===s).length;return `<div class="item"><div class="t"><div>${s}</div>${bar(n/mx*100)}</div><b>${n}</b></div>`}).join("")}</div>
