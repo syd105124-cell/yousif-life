@@ -241,6 +241,15 @@ window.WORD="<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"95 70 940 380\"
 #login .brand{color:#EAF1FF}
 [data-theme=light] #login .brand{color:#0A1630}
 </style>
+<style id="fix8">
+.trk h3{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.pbar{height:8px;background:rgba(120,140,190,.18);border-radius:8px;overflow:hidden;margin:6px 0 10px}
+.pbar i{display:block;height:100%;background:linear-gradient(90deg,#FF6B00,#3FA0FF);border-radius:8px}
+.pbar.big{height:12px;margin-top:8px}
+.lnk{display:flex;align-items:center;gap:10px;padding:9px 2px;border-top:1px solid rgba(120,140,190,.14)}
+.lnk a{flex:1;color:inherit;text-decoration:none;font-weight:600}
+.lnk a:hover{color:#FF6B00}
+</style>
 </head><body>
 <div id="toast"></div>
 <div id="login" class="login hide"><div class="hero" id="lgsky"></div><div class="card"><div class="brand" style="margin-bottom:10px"><span id="lg1"></span><div>SUDANEX <b>OS</b></div></div><div class="mu" style="margin-bottom:12px">سجّل دخولك عشان تفتح نظامك</div>
@@ -295,7 +304,25 @@ K("project").filter(p=>p.data.status!=="خلص"&&p.data.due&&p.data.due<t0).forE
 if(pts(t0)<GOAL&&new Date().getHours()>=18)a.push(["🔥","لسه ما وصلت هدف اليوم ("+pts(t0)+"/"+GOAL+")","cc"]);return a}
 function render(){$("#nav").innerHTML=BN.map(([k,v])=>`<button class="${k===tab?"on":""}" data-a="${k==="more"?"drawer":"tab"}" data-v="${k}">${icn(k)}${v}</button>`).join("");$("#menu1").innerHTML=refMenu();$("#menu2").innerHTML=menuHtml();
 const n=notifs().length,bc=$("#bc");bc.textContent=n;bc.classList.toggle("hide",!n);document.querySelectorAll(".lg").forEach(e=>e.innerHTML=e.closest(".brand")?WORD:ICON);$("#lg1").innerHTML=WORD;$("#lgsky").innerHTML=SKYF("l")+'<div class="hchar lch"><img class="man" src="'+(window.MANIMG||"")+'" alt="" onerror="this.parentNode.remove()"></div>';$("#vsky").innerHTML='<img src="data:image/webp;base64,'+A.vid+'" alt="">';$("#av").innerHTML=AVF();
-const V={cc:vCC,sx:vSX,pm:vPM,tk:vTK,pa:vPA,pd:vPD,fc:vFC,rp:vRP,st:vST};$("#main").innerHTML=V[tab]?V[tab]():vSoon()}
+const V={cc:vCC,sx:vSX,pm:vPM,tk:vTK,pa:vPA,pd:vPD,fc:vFC,rp:vRP,st:vST,ac:vAC,kh:vKH};$("#main").innerHTML=V[tab]?V[tab]():vSoon()}
+
+const LEARN=[
+["mis","نظم المعلومات الإدارية MIS","🗄️",[["دورة Management Information Systems","https://www.saylor.org","Saylor"],["مسارات نظم المعلومات على إدراك","https://www.edraak.org","إدراك"],["مقررات إدارة مجانية - OpenLearn","https://www.open.edu/openlearn","OpenLearn"],["رواق - المنصة العربية المفتوحة","https://www.rwaq.org","رواق"]]],
+["ai","الذكاء الاصطناعي","🤖",[["Elements of AI - جامعة هلسنكي","https://www.elementsofai.com","Helsinki"],["Kaggle Learn - تعلم بالتطبيق","https://www.kaggle.com/learn","Kaggle"],["مهارات من Google","https://learndigital.withgoogle.com","Google"],["fast.ai - تعلم عميق عملي","https://www.fast.ai","fast.ai"]]],
+["aut","الأتمتة والتحول الرقمي","⚙️",[["أكاديمية n8n - المستوى الأول","https://docs.n8n.io/courses/level-one/","n8n"],["Zapier Learn - أساسيات الأتمتة","https://zapier.com/learn","Zapier"],["Make Academy","https://academy.make.com","Make"],["Microsoft Learn - Power Automate","https://learn.microsoft.com","Microsoft"]]],
+["data","تحليل البيانات","📊",[["SQLBolt - SQL تفاعلي مجاني","https://sqlbolt.com","SQLBolt"],["Kaggle Learn - بايثون وبيانات","https://www.kaggle.com/learn","Kaggle"],["freeCodeCamp - تحليل البيانات","https://www.freecodecamp.org/learn","freeCodeCamp"],["ThoughtSpot SQL Tutorial","https://mode.com/sql-tutorial/","ThoughtSpot"]]],
+["mkt","التسويق","📣",[["مهارات من Google - أساسيات التسويق الرقمي","https://learndigital.withgoogle.com","Google"],["HubSpot Academy - شهادات مجانية","https://academy.hubspot.com","HubSpot"],["Semrush Academy - SEO وتسويق","https://www.semrush.com/academy","Semrush"],["Meta Blueprint - إعلانات ميتا","https://www.facebook.com/business/learn","Meta"]]],
+["biz","إدارة الأعمال","💼",[["إدراك - مسارات الأعمال بالعربي","https://www.edraak.org","إدراك"],["رواق - إدارة وريادة","https://www.rwaq.org","رواق"],["OpenLearn - Business & Management","https://www.open.edu/openlearn","OpenLearn"],["Coursera - دورات مجانية بنظام Audit","https://www.coursera.org","Coursera"]]],
+["prog","البرمجة","💻",[["أكاديمية Elzero - عربي بالكامل","https://elzero.org","Elzero"],["سطر - تعلم البرمجة بالعربي","https://satr.codes","سطر"],["هرمش - شروحات برمجة عربية","https://harmash.com","هرمش"],["freeCodeCamp - شهادات مجانية","https://www.freecodecamp.org","freeCodeCamp"],["The Odin Project - مسار كامل","https://www.theodinproject.com","Odin"],["MDN Web Docs - المرجع الرسمي","https://developer.mozilla.org","MDN"]]],
+["eng","اللغة الإنجليزية","🔤",[["Duolingo - تعلم يومي مجاني","https://www.duolingo.com","Duolingo"],["BBC Learning English","https://www.bbc.co.uk/learningenglish","BBC"],["British Council - LearnEnglish","https://learnenglish.britishcouncil.org","British Council"],["ZAmericanEnglish - إنجليزي بالعربي","https://www.youtube.com/@ZAmericanEnglish","YouTube"]]]
+];
+function vAC(){const dn=k=>K("learn").some(r=>r.title===k);let tot=0,d=0;
+const tracks=LEARN.map(([id,name,ic,ls])=>{const c=ls.filter((_,i)=>dn(id+":"+i)).length;tot+=ls.length;d+=c;const p=Math.round(c/ls.length*100);
+return `<div class="card trk"><h3>${ic} ${name}<span class="mu">${c}/${ls.length}</span></h3><div class="pbar"><i style="width:${p}%"></i></div>${ls.map((l,i)=>`<div class="lnk"><button class="ck ${dn(id+":"+i)?"on":""}" data-a="ltog" data-v="${id}:${i}">${dn(id+":"+i)?"✓":""}</button><a href="${l[1]}" target="_blank" rel="noopener">${l[0]}</a><span class="tag s">${l[2]}</span></div>`).join("")}</div>`}).join("");
+return `<h2>مركز التعلم</h2><div class="card" style="margin-bottom:14px"><div class="mu">تقدّمك الكلي في كل المسارات</div><div class="n or" style="font-size:26px;font-weight:800">${d} / ${tot}</div><div class="pbar big"><i style="width:${Math.round(d/tot*100)}%"></i></div><div class="mu" style="margin-top:6px">علّم ✓ على أي مصدر خلّصته. بيتحفظ في قاعدة بياناتك ويتزامن من أي جهاز.</div></div>${tracks}`}
+function vKH(){const q=(window._kq||"").toLowerCase();const ns=K("note").filter(n=>!q||n.title.toLowerCase().includes(q)||(((n.data||{}).body)||"").toLowerCase().includes(q));
+return `<h2>مركز المعرفة</h2><div class="card"><h3>✍️ ملاحظة جديدة</h3><input id="nt" placeholder="العنوان" style="margin-bottom:8px"><textarea id="nb" rows="3" placeholder="اكتب الفكرة، الملخص، أو اللينك المهم..."></textarea><button class="btn go" data-a="nadd" style="margin-top:8px">حفظ</button></div><div class="card"><div style="display:flex;gap:8px;align-items:center"><input id="kq" placeholder="🔍 ابحث في ملاحظاتك" value="${esc(window._kq||"")}" oninput="window._kq=this.value"><button class="chip" data-a="ksrch">بحث</button></div><div class="mu" style="margin:10px 0">${ns.length} ملاحظة</div>${ns.length?ns.map(n=>`<div class="item"><div style="flex:1"><b>${esc(n.title)}</b><div class="mu" style="white-space:pre-wrap;margin-top:4px">${esc(((n.data||{}).body)||"")}</div></div><button class="chip" data-a="ndel" data-id="${n.id}">حذف</button></div>`).join(""):'<div class="empty">ما في ملاحظات لسه. اكتب أول واحدة فوق ✍️</div>'}</div>`}
+
 function vSoon(){const m=MODS.find(x=>x[0]===tab),s=SOON[tab];return `<h2>${m[2]}</h2><div class="card"><span class="tag s">${s[1]}</span><p style="line-height:1.9">${s[0]}</p><div class="mu">هذا القسم ما اتبنى لسه. ما فيه أرقام مفبركة. بيتبنى بالترتيب وبيتوصل بنفس قاعدة بياناتك.</div></div>`}
 function taskItem(t){const late=isLate(t),pr=K("project").find(p=>p.id===t.data.pid);return `<div class="item ${t.data.done?"done":""}"><button class="ck ${t.data.done?"on":""}" data-a="tdone" data-id="${t.id}">${t.data.done?"✓":""}</button><div class="t"><div>${esc(t.title)}</div><div class="row" style="gap:6px;margin-top:4px;flex-wrap:wrap"><span class="tag ${t.data.area==="SUDANEX"?"s":"d"}">${esc(t.data.area)}</span>${t.data.pri==="عالية"?'<span class="tag hi">عالية</span>':""}${pr?`<span class="tag">${esc(pr.title)}</span>`:""}${t.data.due?`<span class="tag ${late?"late":""}">${fmtDue(t.data.due)}</span>`:""}</div></div><button class="x" data-a="ted" data-id="${t.id}">✎</button><button class="x" data-a="del" data-id="${t.id}">✕</button></div>`}
 function fmtDue(s){const[d,t]=s.split("T");return dname(d)+" "+d.slice(8)+"/"+d.slice(5,7)+(t?" "+t:"")}
@@ -365,6 +392,10 @@ else if(a==="drawer"){$("#drawer").classList.toggle("open")}
 else if(a==="vid"){toast("فيديو الخرطوم الرقمية قريباً")}
 else if(a==="theme"){setTheme(document.documentElement.dataset.theme==="dark"?"light":"dark");render()}
 else if(a==="settheme"){setTheme(v);render()}
+else if(a==="ltog"){const r=K("learn").find(x=>x.title===v);if(r)await del(r.id);else await add("learn",v,{done:1})}
+else if(a==="nadd"){const t=val("nt"),bd=val("nb");if(!t){toast("اكتب عنوان للملاحظة أولاً");return}await add("note",t,{body:bd})}
+else if(a==="ndel"){await del(id)}
+else if(a==="ksrch"){render()}
 else if(a==="bell"){tab="cc";render();scrollTo(0,0)}
 else if(a==="tab"){tab=v;$("#drawer").classList.remove("open");render();scrollTo(0,0)}
 else if(a==="tf"){tf=v;render()}
