@@ -214,7 +214,7 @@ body{background:linear-gradient(180deg,#010B26,#02174A 60%,#010C2E) fixed!import
 const REFM=[["cc","الرئيسية"],["sx","عن سودانكس"],["pm","مشاريعي"],["ac","مركز التعلم"],["ai","الذكاء الاصطناعي"],["ba","الأتمتة والتحول الرقمي"],["tk","إدارة الأعمال"],["kh","مركز المعرفة"],["pd","التطوير الشخصي"],["rp","التقارير والتحليلات"],["st","الإعدادات"]];
 function refMenu(){return REFM.map(([k,n],i)=>`<button class="rm ${k===tab?"on":""}" data-a="tab" data-v="${k}"><img src="data:image/png;base64,${A.menu[i]}" alt=""><span>${n}</span></button>`).join("")}
 function MAN(){const r=rows.find(x=>x.kind==="setting"&&x.title==="char_img");return r&&r.data&&r.data.img?'<img class="man" src="'+r.data.img+'" alt="">':CHAR}
-function AVF(){const r=rows.find(x=>x.kind==="setting"&&x.title==="char_img");return r&&r.data&&r.data.av?'<img src="'+r.data.av+'" alt="" style="width:100%%;height:100%%;object-fit:cover">':AVT}
+function AVF(){const r=rows.find(x=>x.kind==="setting"&&x.title==="char_img");return r&&r.data&&r.data.av?'<img src="'+r.data.av+'" alt="" style="width:100%;height:100%;object-fit:cover">':AVT}
 document.documentElement.style.setProperty("--hn","url(data:image/jpeg;base64,"+A.hn+")");document.documentElement.style.setProperty("--hd","url(data:image/jpeg;base64,"+A.hd+")");
 </script>
 </head><body>
