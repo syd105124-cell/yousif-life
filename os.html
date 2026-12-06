@@ -378,5 +378,5 @@ else if(a==="cont"){const t=val("pt");if(!t)return toast("اكتب عنوان ا
 else if(a==="iadd"){const m=val("ia");if(!m)return toast("اكتب المبلغ");await add("income",val("inn")||"دخل",{amount:+m});toast("اتسجل ✓")}
 else if(a==="exp"){exportKind(v)}});
 async function boot(){const{data:{session}}=await sb.auth.getSession();uid=session?.user?.email||null;$("#login").classList.toggle("hide",!!session);$("#app").classList.toggle("hide",!session);if(session)load()}
-setTheme(localStorage.getItem("theme")||"dark");document.getElementById("lg1").innerHTML=LOGO;boot();
+setTheme(localStorage.getItem("theme")||"dark");document.getElementById("lg1").innerHTML=WORD;document.getElementById("lgsky").innerHTML=SKYF("l")+'<div class="hchar lch"><img class="man" src="'+(window.MANIMG||"")+'" alt="" onerror="this.parentNode.remove()"></div>';boot();
 </script></body></html>
