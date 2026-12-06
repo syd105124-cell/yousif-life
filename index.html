@@ -37,7 +37,7 @@ const LV=["مبتدئ","ماشي","ثابت","محترف","قائد"];
 function bar(p){return `<div class="bar"><i style="width:${Math.min(100,p)}%"></i></div>`}
 function tabs(){const T={today:"اليوم",me:"أدائي",work:"شغلي"};$("#nav").innerHTML=Object.entries(T).map(([k,v])=>`<button class="${k===tab?"on":""}" onclick="tab='${k}';render()">${v}</button>`).join("")}
 function render(){tabs();$("#main").innerHTML=({today:vToday,me:vMe,work:vWork})[tab]()}
-function vToday(){const p=pts(today());return `<div class="card"><small>نقاط اليوم</small><div class="big">${p} / ${GOAL}</div>${bar(p/GOAL*100)}</div>
+function vToday(){const p=pts(today());return `<div class="card"><small>نقاط اليوم</small><div class="big"><span dir="ltr">${p} / ${GOAL}</span></div>${bar(p/GOAL*100)}</div>
 <div class="card"><b>سجل إنجاز</b><select id="hb">${Object.keys(POINTS).map(k=>`<option>${k}</option>`).join("")}</select><button class="act" onclick="add('habit',hb.value)">أضف</button></div>
 <div class="card"><b>مهام</b><input id="tt" placeholder="مهمة جديدة"><select id="ts"><option value="SUDANEX">SUDANEX</option><option value="دراسة">دراسة</option><option value="شخصي">شخصي</option></select><button class="act" onclick="tt.value&&add('task',tt.value,{area:ts.value,done:false});">أضف</button>
 ${K("task").map(t=>`<div class="row"><span style="${t.data.done?"text-decoration:line-through;color:#889":""}">${t.title} <small>${t.data.area}</small></span><span><button onclick="upd('${t.id}',{...${JSON.stringify(t.data)},done:${!t.data.done}})">${t.data.done?"↩":"✓"}</button><button onclick="del('${t.id}')">✕</button></span></div>`).join("")}</div>`}
@@ -46,14 +46,14 @@ const tk=K("task").filter(x=>x.data.area!=="SUDANEX");
 return `<div class="card"><small>المستوى</small><div class="big">${l} · ${LV[Math.min(4,l-1)]}</div><small>${t} نقطة، ${100-t%100} للمستوى الجاي</small>${bar(t%100)}</div>
 <div class="card"><small>سلسلة الأيام (هدف ${GOAL})</small><div class="big">${streak()}</div></div>
 <div class="card"><b>آخر 7 أيام</b> <small>متوسط ${avg}%</small>${d7.map((d,i)=>`<div class="row"><small>${d}</small><div style="flex:1">${bar(sc[i])}</div><small>${pts(d)}</small></div>`).join("")}</div>
-<div class="card"><small>مهام شخصية ودراسة</small><div class="big">${tk.filter(x=>x.data.done).length} / ${tk.length}</div></div>`}
+<div class="card"><small>مهام شخصية ودراسة</small><div class="big"><span dir="ltr">${tk.filter(x=>x.data.done).length} / ${tk.length}</span></div></div>`}
 function vWork(){const cl=K("client"),tk=K("task").filter(x=>x.data.area==="SUDANEX"),ct=K("content"),inc=K("income"),m=today().slice(0,7);
 const act=cl.filter(c=>["شغّال","خلّص"].includes(c.data.stage)).length;
 return `<div class="card"><b>عملاء SUDANEX</b> <small>تحويل ${cl.length?Math.round(act/cl.length*100):0}%</small>
 ${STAGES.map(s=>{const n=cl.filter(c=>c.data.stage===s).length;return `<div class="row"><span>${s}</span><div style="flex:1">${bar(cl.length?n/cl.length*100:0)}</div><b>${n}</b></div>`}).join("")}
 <input id="cn" placeholder="اسم العميل"><select id="cs">${STAGES.map(s=>`<option>${s}</option>`).join("")}</select><button class="act" onclick="cn.value&&add('client',cn.value,{stage:cs.value})">أضف عميل</button>
 ${cl.map(c=>`<div class="row"><span>${c.title} <small>${c.data.stage}</small></span><span><button onclick="upd('${c.id}',{stage:'${STAGES[Math.min(3,STAGES.indexOf(c.data.stage)+1)]}'})">←مرحلة</button><button onclick="del('${c.id}')">✕</button></span></div>`).join("")}</div>
-<div class="card"><small>مهام SUDANEX</small><div class="big">${tk.filter(x=>x.data.done).length} / ${tk.length}</div></div>
+<div class="card"><small>مهام SUDANEX</small><div class="big"><span dir="ltr">${tk.filter(x=>x.data.done).length} / ${tk.length}</span></div></div>
 <div class="card"><b>المحتوى</b> <small>آخر 7 أيام: ${ct.filter(c=>days(7).includes(c.day)).length} · المجموع ${ct.length}</small><input id="pt" placeholder="عنوان البوست"><select id="pc"><option>Facebook</option><option>Instagram</option></select><button class="act" onclick="pt.value&&add('content',pt.value,{channel:pc.value})">سجل بوست</button></div>
 <div class="card"><b>الدخل</b> <small>الشهر ده: ${inc.filter(i=>i.day.startsWith(m)).reduce((s,i)=>s+Number(i.data.amount||0),0)}</small><input id="ia" type="number" placeholder="المبلغ (جنيه)"><input id="inn" placeholder="من منو"><button class="act" onclick="ia.value&&add('income',inn.value,{amount:+ia.value})">سجل دخل</button></div>`}
 async function boot(){const{data:{session}}=await sb.auth.getSession();$("#login").classList.toggle("hide",!!session);$("#app").classList.toggle("hide",!session);$("#out").classList.toggle("hide",!session);if(session)load()}
