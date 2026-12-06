@@ -275,6 +275,21 @@ body.sbc .side .menu button{font-size:0;justify-content:center;padding:10px 0}bo
 #sbtog{display:none}
 @media(display-mode:standalone){body{padding-top:env(safe-area-inset-top)}}
 </style>
+<style id="fix14">
+[data-theme=dark]{--bg:#071426;--navbg:rgba(7,20,38,.9)}
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(60% 45% at 85% -5%,rgba(22,139,255,.22),transparent 70%),radial-gradient(45% 40% at 5% 40%,rgba(53,213,255,.10),transparent 70%),radial-gradient(40% 35% at 70% 105%,rgba(255,138,54,.10),transparent 70%)}
+[data-theme=light] body::before{background:radial-gradient(60% 45% at 85% -5%,rgba(22,139,255,.14),transparent 70%),radial-gradient(40% 35% at 10% 100%,rgba(255,138,54,.10),transparent 70%)}
+.card,.stat,.sc,.item{transition:transform .22s ease,border-color .22s,box-shadow .22s}
+[data-theme=dark] .card,[data-theme=dark] .stat,[data-theme=dark] .sc{background:linear-gradient(160deg,rgba(255,255,255,.075),rgba(255,255,255,.02));backdrop-filter:blur(16px) saturate(140%);-webkit-backdrop-filter:blur(16px) saturate(140%);border-color:rgba(120,185,255,.20);box-shadow:inset 0 1px 0 rgba(255,255,255,.07),0 10px 34px rgba(0,8,30,.38)}
+@media(hover:hover){.card:hover,.stat:hover,.sc:hover{transform:translateY(-2px);border-color:rgba(53,213,255,.45)}.tg button{transition:transform .2s,box-shadow .2s}.tg button:hover{transform:translateY(-3px)}.menu button{transition:background .2s,transform .2s}.menu button:hover{transform:translateX(3px)}}
+.btn,.chip,.tg button,.ib,.menu button,.nav button{transition:transform .15s,filter .2s,box-shadow .2s}.btn:active,.chip:active,.tg button:active,.ib:active,.nav button:active{transform:scale(.97)}.btn:hover{filter:brightness(1.08)}
+[data-theme=dark] .menu button.on{box-shadow:0 0 0 1px rgba(53,213,255,.35),0 0 24px rgba(22,139,255,.45)}
+:focus-visible{outline:2px solid #35D5FF;outline-offset:2px;border-radius:10px}
+@keyframes fup{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+#main>*{animation:fup .4s ease both}#main>*:nth-child(2){animation-delay:.04s}#main>*:nth-child(3){animation-delay:.08s}#main>*:nth-child(4){animation-delay:.12s}#main>*:nth-child(5){animation-delay:.16s}#main>*:nth-child(n+6){animation-delay:.2s}
+.sv{background:linear-gradient(135deg,#fff,#9FD8FF);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}[data-theme=light] .sv{background:none;-webkit-text-fill-color:currentColor}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
 </head><body>
 <div id="splash"><img src="icon.svg" alt=""><b>SUDA<i>N</i>EX</b></div><div id="offb">أنت بدون إنترنت. التعديلات ما بتتحفظ لين يرجع الاتصال</div><div id="ntf"><span id="ntft"></span><button id="ntfb"></button></div><div id="toast"></div>
 <div id="login" class="login hide"><div class="hero" id="lgsky"></div><div class="card"><div class="brand" style="margin-bottom:10px"><span id="lg1"></span><div>SUDANEX <b>OS</b></div></div><div class="mu" style="margin-bottom:12px">سجّل دخولك عشان تفتح نظامك</div>
@@ -386,7 +401,9 @@ return `<div class="hero big"><div class="hbg"></div><div class="hshade"></div><
 <div class="card"><h3>🔔 تنبيهات</h3>${N.length?N.map(a=>`<div class="alert"><span>${a[0]}</span><div style="flex:1">${esc(a[1])}</div><button class="chip" data-a="tab" data-v="${a[2]}">فتح</button></div>`).join(""):'<div class="empty">ما في تنبيهات. كل شي تمام ✓</div>'}</div>
 <div class="card"><h3>سجّل إنجاز</h3><div class="chips">${Object.entries(POINTS).map(([k,v])=>`<button class="chip" data-a="hab" data-v="${esc(k)}">${esc(k)} <small>+${v}</small></button>`).join("")}</div></div>
 <div class="card"><div class="row sp"><h3 style="margin:0">مهام اليوم</h3><button class="chip" data-a="tab" data-v="tk">كل المهام</button></div>${td.length?td.slice(0,6).map(taskItem).join(""):'<div class="empty">ما في مهام لليوم</div>'}</div>
-<div class="card"><h3>المشاريع الشغّالة</h3>${pr.length?pr.map(projLine).join(""):'<div class="empty">ما في مشاريع شغّالة. أضف من إدارة المشاريع.</div>'}</div>`}
+<div class="card"><h3>المشاريع الشغّالة</h3>${pr.length?pr.map(projLine).join(""):'<div class="empty">ما في مشاريع شغّالة. أضف من إدارة المشاريع.</div>'}</div>
+<div class="card"><h3>🕒 آخر النشاط</h3>${actList()}</div>`}
+function actList(){const KL={task:"مهمة",project:"مشروع",client:"عميل",content:"محتوى",income:"دخل"},l=rows.filter(r=>KL[r.kind]).slice(0,6);return l.length?l.map(r=>`<div class="alert"><span class="tag ${r.kind==="project"?"s":""}">${KL[r.kind]}</span><div style="flex:1;min-width:0">${esc(r.title)}</div><span class="mu" dir="ltr">${esc((r.created_at||"").slice(5,10).replace("-","/"))}</span></div>`).join(""):'<div class="empty">ما في نشاط لسه. ابدأ بإضافة مشروع أو مهمة.</div>'}
 function projProg(p){const t=K("task").filter(x=>x.data.pid===p.id);return{n:t.length,d:t.filter(x=>x.data.done).length}}
 function projLine(p){const g=projProg(p);return `<div class="item"><div class="t"><div>${esc(p.title)}</div>${pbar(pct(g.d,g.n))}</div><span class="mu ltr">${g.d}/${g.n}</span></div>`}
 function vPM(){const ps=K("project");return `<h2>إدارة المشاريع</h2><div class="card"><h3>مشروع جديد</h3><input id="pn" placeholder="اسم المشروع"><textarea id="pds" placeholder="وصف قصير (اختياري)"></textarea><div class="grid2" style="margin:0"><select id="pa">${AREAS.map(a=>`<option>${a}</option>`).join("")}</select><select id="ps">${PSTAT.map(a=>`<option>${a}</option>`).join("")}</select></div><input id="pdue" type="date"><button class="btn" data-a="padd">أضف المشروع</button></div>
