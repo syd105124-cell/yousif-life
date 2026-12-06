@@ -1,4 +1,4 @@
-const V='sudanex-v1';const CORE=['os.html','offline.html','manifest.json','icon.svg','a1.js','a2.js','a3.js','a4.js','a5.js'];
+const V='sudanex-v2';const CORE=['os.html','offline.html','manifest.json','icon.svg','a1.js','a2.js','a3.js','a4.js','a5.js'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(V).then(c=>Promise.all(CORE.map(u=>c.add(new Request(u,{cache:'reload'})).catch(()=>0)))))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!==V).map(x=>caches.delete(x)))).then(()=>self.clients.claim()))});
 self.addEventListener('message',e=>{if(e.data==='SKIP_WAITING')self.skipWaiting()});
