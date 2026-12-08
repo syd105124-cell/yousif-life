@@ -3,6 +3,8 @@ export const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;"
 export const $=(s,r=document)=>r.querySelector(s);
 export const $$=(s,r=document)=>[...r.querySelectorAll(s)];
 const P={
+ arrow:'<path d="M5 12h14M13 6l6 6-6 6"/>',bell:'<path d="M6 17V11a6 6 0 1 1 12 0v6l1.5 2h-15zM10 21h4"/>',full:'<path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/>',out:'<path d="M9 4H5v16h4M16 8l4 4-4 4M20 12H9"/>',
+ eye:'<path d="M2 12s3.5-6.5 10-6.5S22 12 22 12s-3.5 6.5-10 6.5S2 12 2 12z"/><circle cx="12" cy="12" r="2.8"/>',
  home:'<path d="M4 11.5 12 5l8 6.5"/><path d="M6.5 10.5V19h11v-8.5"/>',
  life:'<circle cx="12" cy="12" r="8"/><path d="M12 7v5l3 2"/>',
  work:'<rect x="4" y="8" width="16" height="11" rx="2"/><path d="M9 8V6h6v2M4 13h16"/>',
@@ -26,7 +28,7 @@ const P={
  bolt:'<path d="M13 3 5 13h6l-1 8 8-10h-6Z"/>', play:'<path d="M8 5v14l11-7Z"/>', minus:'<path d="M5 12h14"/>', trophy:'<path d="M8 4h8v5a4 4 0 0 1-8 0Z"/><path d="M8 6H5v2a3 3 0 0 0 3 3M16 6h3v2a3 3 0 0 1-3 3M12 13v4M9 20h6"/>'
 };
 export const ic=(n,s=20)=>`<svg class="i" width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${P[n]||""}</svg>`;
-export const LOGO=`<svg class="logo" viewBox="0 0 104 56" fill="none" role="img" aria-label="SAS"><g stroke="currentColor" stroke-width="6.500" stroke-linejoin="miter" stroke-linecap="butt"><path d="M27 16C27 9 22 5 16 5 9 5 5 9 5 15c0 6 4 9 11 11 7 2 11 5 11 11 0 7-5 12-11 12C9 49 5 45 5 38"/><path d="M32 52 52 5l20 47"/><path transform="translate(74 0)" d="M27 16C27 9 22 5 16 5 9 5 5 9 5 15c0 6 4 9 11 11 7 2 11 5 11 11 0 7-5 12-11 12C9 49 5 45 5 38"/></g><path d="M44 39l8-8 8 8M52 32v15" stroke="#FF7900" stroke-width="6.500" stroke-linecap="square" stroke-linejoin="miter"/></svg>`;
+export const LOGO=`<img class="logo" src="icons/logo-w.png" alt="SAS" draggable="false">`;
 export function toast(m){let t=$("#toast");if(!t)return;t.textContent=m;t.classList.add("on");clearTimeout(toast.t);toast.t=setTimeout(()=>t.classList.remove("on"),3200)}
 export const pbar=(p,cls="")=>`<div class="pb ${cls}" role="progressbar" aria-valuenow="${p}" aria-valuemin="0" aria-valuemax="100"><i style="width:${Math.max(0,Math.min(100,p))}%"></i></div>`;
 export function ring(p,size=84,label=""){const r=size/2-7,c=2*Math.PI*r,o=c*(1-Math.max(0,Math.min(100,p))/100);return `<div class="ring" style="width:${size}px;height:${size}px"><svg width="${size}" height="${size}" viewBox="0 0 ${size} ${size}"><circle cx="${size/2}" cy="${size/2}" r="${r}" class="rt"/><circle cx="${size/2}" cy="${size/2}" r="${r}" class="rv" stroke-dasharray="${c}" stroke-dashoffset="${o}" transform="rotate(-90 ${size/2} ${size/2})"/></svg><b class="num">${label||p+"%"}</b></div>`}
