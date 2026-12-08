@@ -1,5 +1,5 @@
 import {L,V} from '../i18n.js';
-import {esc,ic,pbar,empty,bars,fmtDate} from '../ui.js';
+import {esc,ic,pbar,empty,bars,fmtDate,ring} from '../ui.js';
 import {K,openTasks,dueDate,ld,addD,lastDays,levelInfo,pointsOn,streak,goalPct,courses,setting,state,pct,learnDone} from '../data.js';
 import {GOAL} from '../config.js';
 import {DOW} from '../forms.js';
@@ -9,7 +9,8 @@ export default {id:"life",ic:"life",name:["حياتي","My Life"],
  tabs:[["goals","الأهداف","Goals"],["habits","العادات","Habits"],["routines","الروتين","Routines"],["plan","التخطيط","Planning"],["wins","الإنجازات","Achievements"]],
  view(tab){
   if(tab==="goals"){const s=fs("goals"),all=K("goal").filter(g=>match(s.q,g.title,g.data?.note)&&(s.f==="all"||(s.f==="done")===(goalPct(g)>=100)));
-   return toolbar("goals",{add:"goal",addLabel:L("هدف جديد","New goal"),filters:[["all","الكل","All"],["open","جارية","In progress"],["done","منتهية","Done"]]})+(all.length?`<div class="g3">${all.map(goalCard).join("")}</div>`:`<div class="card">${empty("goal",L("ما في أهداف","No goals yet"),L("حدد هدف بمستهدف رقمي وتابع تقدمك","Set a goal with a numeric target and track progress"))}</div>`)}
+   const act=K("goal").filter(g=>goalPct(g)<100),avg=act.length?Math.round(act.reduce((a,g)=>a+goalPct(g),0)/act.length):0,sum=K("goal").length?`<div class="card gsum">${ring(avg,118,avg+"%")}<div class="grow"><b>${L("أهداف الحياة","Life Goals")}</b><span class="mu">${act.length?(avg>=50?L("ماشي صاح","On Track"):L("محتاج دفعة","Needs focus")):L("كلها خلصت","All done")}</span><small class="mu">${L(act.length+" هدف جاري","" +act.length+" in progress")}</small></div></div>`:"";
+   return sum+toolbar("goals",{add:"goal",addLabel:L("هدف جديد","New goal"),filters:[["all","الكل","All"],["open","جارية","In progress"],["done","منتهية","Done"]]})+(all.length?`<div class="g3">${all.map(goalCard).join("")}</div>`:`<div class="card">${empty("goal",L("ما في أهداف","No goals yet"),L("حدد هدف بمستهدف رقمي وتابع تقدمك","Set a goal with a numeric target and track progress"))}</div>`)}
   if(tab==="habits"){const lv=levelInfo(),days=lastDays(14),today=ld();
    return `<div class="g3"><div class="card stat"><span class="si">${ic("bolt")}</span><b class="num">${lv.level}</b><span>${L("المستوى","Level")}</span>${pbar(lv.xp)}<small class="num">${lv.xp}/100 · ${lv.total} ${L("نقطة","pts")}</small></div><div class="card stat"><span class="si">${ic("flame")}</span><b class="num">${streak()}</b><span>${L("يوم متتالي","Day streak")}</span></div><div class="card stat"><span class="si">${ic("check")}</span><b class="num">${pointsOn(today)}/${GOAL}</b><span>${L("نقاط اليوم","Today")}</span>${pbar(pct(pointsOn(today),GOAL))}</div></div>
    ${sect(L("سجل عادات اليوم","Log today"),`<div class="card">${habitChips()}<div style="margin-top:12px"><button class="btn ghost" data-a="add" data-v="habitdef">${ic("plus",16)} ${L("عادة جديدة","New habit")}</button></div></div>`)}
